@@ -8,16 +8,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .glass-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
-        }
+        .glass-card { background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04); }
     </style>
 </head>
 <body class="bg-white text-slate-900 min-h-screen relative overflow-x-hidden">
-
-    <!-- MOBILE SIDEBAR DRAWER & OVERLAY -->
     <div id="sidebarDrawer" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-50 border-r border-slate-200 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl p-6 flex flex-col justify-between md:hidden">
         <div class="space-y-8">
             <div class="flex items-center justify-between">
@@ -30,30 +24,19 @@
                 </div>
                 <button onclick="toggleSidebarDrawer()" class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center font-bold">✕</button>
             </div>
-
             <nav class="space-y-2">
-                <button onclick="switchUserTab('analytics'); toggleSidebarDrawer();" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-700 hover:bg-slate-100">
-                    <span>📊</span> Analytics & Calendar
-                </button>
-                <button onclick="switchUserTab('links'); toggleSidebarDrawer();" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-700 hover:bg-slate-100">
-                    <span>🔗</span> My Active Links
-                </button>
-                <button onclick="switchUserTab('earnings'); toggleSidebarDrawer();" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-700 hover:bg-slate-100">
-                    <span>💰</span> Earnings & Payouts
-                </button>
+                <button onclick="switchUserTab('analytics'); toggleSidebarDrawer();" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-700 hover:bg-slate-100"><span>📊</span> Analytics & Calendar</button>
+                <button onclick="switchUserTab('links'); toggleSidebarDrawer();" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-700 hover:bg-slate-100"><span>🔗</span> My Active Links</button>
+                <button onclick="switchUserTab('earnings'); toggleSidebarDrawer();" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-700 hover:bg-slate-100"><span>💰</span> Earnings & Payouts</button>
             </nav>
         </div>
         <div class="pt-6 border-t border-slate-200">
-            <button onclick="logout()" class="w-full flex items-center justify-center gap-2 bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-500 hover:text-white py-3 rounded-2xl font-semibold transition-all duration-300 text-sm">
-                🚪 Logout
-            </button>
+            <button onclick="logout()" class="w-full flex items-center justify-center gap-2 bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-500 hover:text-white py-3 rounded-2xl font-semibold transition-all duration-300 text-sm">🚪 Logout</button>
         </div>
     </div>
     <div id="sidebarOverlay" onclick="toggleSidebarDrawer()" class="hidden fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-40 md:hidden"></div>
 
     <div class="flex min-h-screen relative z-10">
-        
-        <!-- DESKTOP SIDEBAR NAVIGATION -->
         <aside class="w-72 border-r border-slate-200 bg-slate-50/80 backdrop-blur-xl p-6 flex flex-col justify-between hidden md:flex">
             <div class="space-y-8">
                 <div class="flex items-center gap-3">
@@ -63,47 +46,28 @@
                         <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">User Panel</p>
                     </div>
                 </div>
-
                 <nav class="space-y-2">
-                    <button onclick="switchUserTab('analytics')" id="utab-analytics" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-lg shadow-cyan-600/30">
-                        <span>📊</span> Analytics & Calendar
-                    </button>
-                    <button onclick="switchUserTab('links')" id="utab-links" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
-                        <span>🔗</span> My Active Links
-                    </button>
-                    <button onclick="switchUserTab('earnings')" id="utab-earnings" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
-                        <span>💰</span> Earnings & Payouts
-                    </button>
+                    <button onclick="switchUserTab('analytics')" id="utab-analytics" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-lg shadow-cyan-600/30"><span>📊</span> Analytics & Calendar</button>
+                    <button onclick="switchUserTab('links')" id="utab-links" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100"><span>🔗</span> My Active Links</button>
+                    <button onclick="switchUserTab('earnings')" id="utab-earnings" class="w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100"><span>💰</span> Earnings & Payouts</button>
                 </nav>
             </div>
-
             <div class="pt-6 border-t border-slate-200">
-                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-500 hover:text-white py-3 rounded-2xl font-semibold transition-all duration-300 text-sm">
-                    🚪 Logout
-                </button>
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-500 hover:text-white py-3 rounded-2xl font-semibold transition-all duration-300 text-sm">🚪 Logout</button>
             </div>
         </aside>
 
-        <!-- MAIN CONTENT AREA -->
         <main class="flex-1 p-6 lg:p-10 space-y-6 overflow-y-auto">
-            
-            <!-- MOBILE HEADER -->
             <header class="flex md:hidden flex-col gap-4 glass-card p-5 rounded-3xl mb-6">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-3">
-                        <button onclick="toggleSidebarDrawer()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all flex items-center justify-center shadow-sm">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                        </button>
+                        <button onclick="toggleSidebarDrawer()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all flex items-center justify-center shadow-sm">☰</button>
                         <div class="flex items-center gap-2">
                             <div class="w-7 h-7 rounded-xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center font-extrabold text-xs text-white shadow-md">N</div>
                             <h2 class="font-extrabold text-sm text-slate-900">Nemonics</h2>
                         </div>
                     </div>
-                    <div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync Active
-                    </div>
+                    <div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync Active</div>
                 </div>
                 <div>
                     <h1 class="text-xl font-extrabold bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 bg-clip-text text-transparent" id="mobileWelcomeText">Welcome, User</h1>
@@ -111,43 +75,32 @@
                 </div>
             </header>
 
-            <!-- Desktop Top Welcome Header -->
             <header class="hidden md:flex justify-between items-center glass-card p-6 rounded-3xl">
                 <div>
                     <h1 class="text-2xl font-extrabold bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 bg-clip-text text-transparent" id="welcomeText">Welcome, User</h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Daily tracking & performance analytics dashboard</p>
                 </div>
-                <div class="px-4 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync Active
-                </div>
+                <div class="px-4 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync Active</div>
             </header>
 
-            <!-- TAB 1: ANALYTICS & CALENDAR -->
             <div id="usec-analytics" class="space-y-6">
-                
                 <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6 relative z-30">
                     <div class="flex flex-col lg:flex-row justify-between items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 relative">
                         <div>
                             <h2 class="text-sm font-bold text-cyan-600 uppercase tracking-wider">Overall Performance Overview</h2>
                             <p class="text-[11px] text-slate-500 mt-0.5">View performance statistics.</p>
                         </div>
-
                         <div class="relative">
                             <button onclick="toggleQuickFilterDropdown()" class="bg-white hover:bg-slate-100 text-xs px-4 py-2.5 rounded-xl font-bold text-slate-700 border border-slate-200 flex items-center gap-3 transition-all shadow-sm">
                                 <span>📅 <span id="selectedFilterLabel">Today</span></span>
                                 <span class="text-slate-400">▾</span>
                             </button>
-
                             <div id="quickFilterDropdown" class="hidden absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50 space-y-1">
                                 <button onclick="selectQuickFilter('today', 'Today')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-cyan-600 rounded-xl transition-all">Today</button>
                                 <button onclick="selectQuickFilter('yesterday', 'Yesterday')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-cyan-600 rounded-xl transition-all">Yesterday</button>
                                 <button onclick="selectQuickFilter('7days', 'Last 7 Days')" class="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-cyan-600 rounded-xl transition-all">Last 7 Days</button>
-                                
                                 <div class="border-t border-slate-100 pt-1 mt-1">
-                                    <div onclick="openCustomRangePicker()" class="w-full text-left px-3 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all cursor-pointer flex items-center justify-between">
-                                        <span>Custom Range</span>
-                                        <span>⚙️</span>
-                                    </div>
+                                    <div onclick="openCustomRangePicker()" class="w-full text-left px-3 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all cursor-pointer flex items-center justify-between"><span>Custom Range</span><span>⚙️</span></div>
                                 </div>
                             </div>
                         </div>
@@ -155,48 +108,27 @@
 
                     <div id="customRangeModal" class="hidden p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase">Start Date</label>
-                                <input type="date" id="customStartDate" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs mt-1">
-                            </div>
-                            <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase">End Date</label>
-                                <input type="date" id="customEndDate" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs mt-1">
-                            </div>
+                            <div><label class="text-[10px] font-bold text-slate-500 uppercase">Start Date</label><input type="date" id="customStartDate" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs mt-1"></div>
+                            <div><label class="text-[10px] font-bold text-slate-500 uppercase">End Date</label><input type="date" id="customEndDate" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs mt-1"></div>
                         </div>
                         <button onclick="applyCustomRange()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition-all">Apply Custom Range</button>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
                         <div class="p-6 rounded-3xl bg-cyan-50/40 border border-cyan-100 flex items-center justify-between shadow-lg shadow-cyan-500/5">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-cyan-800" id="clicksLabelTitle">Today Clicks</p>
-                                <h4 id="statTotalClicks" class="text-3xl font-extrabold text-cyan-600 mt-2">0</h4>
-                            </div>
+                            <div><p class="text-xs font-bold uppercase tracking-wider text-cyan-800" id="clicksLabelTitle">Today Clicks</p><h4 id="statTotalClicks" class="text-3xl font-extrabold text-cyan-600 mt-2">0</h4></div>
                             <div class="w-12 h-12 rounded-2xl bg-cyan-100 border border-cyan-200 flex items-center justify-center text-xl shadow-sm">🖱️</div>
                         </div>
-
                         <div class="p-6 rounded-3xl bg-amber-50/40 border border-amber-100 flex items-center justify-between shadow-lg shadow-amber-500/5">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-amber-800" id="installsLabelTitle">Today Installs</p>
-                                <h4 id="statTotalInstalls" class="text-3xl font-extrabold text-amber-600 mt-2">0</h4>
-                            </div>
+                            <div><p class="text-xs font-bold uppercase tracking-wider text-amber-800" id="installsLabelTitle">Today Installs</p><h4 id="statTotalInstalls" class="text-3xl font-extrabold text-amber-600 mt-2">0</h4></div>
                             <div class="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-xl shadow-sm">📦</div>
                         </div>
-
                         <div class="p-6 rounded-3xl bg-emerald-50/40 border border-emerald-100 flex items-center justify-between shadow-lg shadow-emerald-500/5">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-emerald-800" id="earningsLabelTitle">Today Earnings</p>
-                                <h4 id="statTotalEarnings" class="text-3xl font-extrabold text-emerald-600 mt-2">₹0.00</h4>
-                            </div>
+                            <div><p class="text-xs font-bold uppercase tracking-wider text-emerald-800" id="earningsLabelTitle">Today Earnings</p><h4 id="statTotalEarnings" class="text-3xl font-extrabold text-emerald-600 mt-2">₹0.00</h4></div>
                             <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-xl shadow-sm">💰</div>
                         </div>
-
                         <div class="p-6 rounded-3xl bg-indigo-50/40 border border-indigo-100 flex items-center justify-between shadow-lg shadow-indigo-500/5">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-indigo-800">Conversion Rate</p>
-                                <h4 id="statAvgCr" class="text-3xl font-extrabold text-indigo-600 mt-2">0%</h4>
-                            </div>
+                            <div><p class="text-xs font-bold uppercase tracking-wider text-indigo-800">Conversion Rate</p><h4 id="statAvgCr" class="text-3xl font-extrabold text-indigo-600 mt-2">0%</h4></div>
                             <div class="w-12 h-12 rounded-2xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-xl shadow-sm">📈</div>
                         </div>
                     </div>
@@ -220,7 +152,6 @@
                 </div>
             </div>
 
-            <!-- TAB 2: MY ACTIVE LINKS -->
             <div id="usec-links" class="hidden glass-card p-6 sm:p-8 rounded-3xl space-y-6">
                 <h2 class="text-lg font-bold text-cyan-600 border-b border-slate-100 pb-4">Assigned Campaign Links</h2>
                 <div class="overflow-x-auto">
@@ -240,35 +171,18 @@
                 </div>
             </div>
 
-            <!-- TAB 3: EARNINGS & PAYOUTS -->
             <div id="usec-earnings" class="hidden glass-card p-8 rounded-3xl space-y-6">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-4">
                     <h2 class="text-xl font-bold text-emerald-600">💰 My Earnings & Payout Summary</h2>
                 </div>
-                
-                <!-- Earnings Breakdown Cards Grid (Always Lifetime Balance) -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 shadow-sm">
-                        <p class="text-xs font-bold text-slate-500 uppercase">Total Links Earnings</p>
-                        <h3 id="earningsTotalDisplay" class="text-2xl font-extrabold text-slate-800">₹0.00</h3>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 shadow-sm">
-                        <p class="text-xs font-bold text-slate-500 uppercase">Paid / Deducted</p>
-                        <h3 id="earningsPaidDisplay" class="text-2xl font-extrabold text-rose-600">₹0.00</h3>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 shadow-sm">
-                        <p class="text-xs font-bold text-slate-500 uppercase">Available Net Balance</p>
-                        <h3 id="earningsNetDisplay" class="text-2xl font-extrabold text-emerald-600">₹0.00</h3>
-                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Total Links Earnings</p><h3 id="earningsTotalDisplay" class="text-2xl font-extrabold text-slate-800">₹0.00</h3></div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Paid / Deducted</p><h3 id="earningsPaidDisplay" class="text-2xl font-extrabold text-rose-600">₹0.00</h3></div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Available Net Balance</p><h3 id="earningsNetDisplay" class="text-2xl font-extrabold text-emerald-600">₹0.00</h3></div>
                 </div>
-
-                <!-- Deduction alert message -->
                 <div id="deductionAlertMsg" class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold flex items-center gap-2">
-                    <span>⚠️</span>
-                    <span id="deductionMsgText">Ab tak aapke total ₹0.00 minus / paid kiye ja chuke hain.</span>
+                    <span>⚠️</span><span id="deductionMsgText">Ab tak aapke total ₹0.00 minus / paid kiye ja chuke hain.</span>
                 </div>
-
-                <!-- Payout & Deduction History Table -->
                 <div class="space-y-4 pt-4">
                     <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Payout & Deduction History</h3>
                     <div class="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -281,20 +195,16 @@
                                 </tr>
                             </thead>
                             <tbody id="userPayoutLogsTableBody" class="divide-y divide-slate-100">
-                                <tr>
-                                    <td colspan="3" class="text-center p-6 text-slate-400">Loading history...</td>
-                                </tr>
+                                <tr><td colspan="3" class="text-center p-6 text-slate-400">Loading history...</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-
                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600 space-y-2">
                     <p class="font-bold text-slate-700">💡 Payout & Deduction Info:</p>
                     <p>Your total earnings are dynamically accumulated from all your active links based on successful installs.</p>
                 </div>
             </div>
-
         </main>
     </div>
 
@@ -304,7 +214,16 @@
         let userRatePerInstall = 0;
         let currentUserTotalPaid = 0;
         let cachedAllTimeEarnings = 0;
-        let currentFilterMode = 'today'; 
+        let currentFilterMode = 'today';
+
+        async function apiFetch(url, options = {}) {
+            const res = await fetch(url, { credentials: 'same-origin', ...options });
+            if (res.status === 401) {
+                window.location.href = '/login';
+                throw new Error('Unauthorized');
+            }
+            return res;
+        }
 
         window.onload = async function() {
             await loadUserProfile();
@@ -319,7 +238,7 @@
         function toggleSidebarDrawer() {
             const drawer = document.getElementById('sidebarDrawer');
             const overlay = document.getElementById('sidebarOverlay');
-            if(drawer && overlay) {
+            if (drawer && overlay) {
                 drawer.classList.toggle('-translate-x-full');
                 overlay.classList.toggle('hidden');
             }
@@ -327,28 +246,27 @@
 
         async function loadUserProfile() {
             try {
-                const res = await fetch('/api/me');
-                if (res.ok) {
-                    const user = await res.json();
-                    const welcomeTextVal = `Welcome, ${user.username || 'User'}`;
-                    
-                    document.getElementById('welcomeText').textContent = welcomeTextVal;
-                    const mobEl = document.getElementById('mobileWelcomeText');
-                    if(mobEl) mobEl.textContent = welcomeTextVal;
-
-                    userRatePerInstall = Number(user.rate_per_install || 0);
+                const res = await apiFetch('/api/me');
+                const user = await res.json();
+                if (user.role === 'admin') {
+                    window.location.href = '/admin';
+                    return;
                 }
+                const welcomeTextVal = `Welcome, ${user.username || 'User'}`;
+                document.getElementById('welcomeText').textContent = welcomeTextVal;
+                const mobEl = document.getElementById('mobileWelcomeText');
+                if (mobEl) mobEl.textContent = welcomeTextVal;
+                userRatePerInstall = Number(user.rate_per_install || 0);
             } catch (err) {
-                console.error("Error loading user profile:", err);
+                if (err.message !== 'Unauthorized') console.error("Error loading user profile:", err);
             }
         }
 
         async function loadUserPayoutLogs() {
             try {
-                const res = await fetch('/api/user/payout-logs');
+                const res = await apiFetch('/api/user/payout-logs');
                 const logs = await res.json();
                 const tbody = document.getElementById('userPayoutLogsTableBody');
-                
                 if (!tbody) return;
                 tbody.innerHTML = '';
 
@@ -360,28 +278,23 @@
                 }
 
                 let calculatedTotalPaid = 0;
-
                 logs.forEach(log => {
                     const amount = Number(log.amount || 0);
                     calculatedTotalPaid += Math.abs(amount);
                     const isNegative = amount < 0;
                     const dateStr = log.created_at ? new Date(log.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'N/A';
-
                     tbody.innerHTML += `
                         <tr class="hover:bg-slate-50 transition-colors">
                             <td class="p-4 text-xs font-semibold text-slate-500">${dateStr}</td>
                             <td class="p-4 font-bold text-slate-800">${log.note || 'Adjustment'}</td>
-                            <td class="p-4 text-right font-extrabold ${isNegative ? 'text-rose-600' : 'text-emerald-600'}">
-                                ${isNegative ? '-' : '+'}₹${Math.abs(amount).toFixed(2)}
-                            </td>
-                        </tr>
-                    `;
+                            <td class="p-4 text-right font-extrabold ${isNegative ? 'text-rose-600' : 'text-emerald-600'}">${isNegative ? '-' : '+'}₹${Math.abs(amount).toFixed(2)}</td>
+                        </tr>`;
                 });
 
                 currentUserTotalPaid = calculatedTotalPaid;
                 updateEarningsAndPayoutSection();
             } catch (err) {
-                console.error("Error loading payout logs:", err);
+                if (err.message !== 'Unauthorized') console.error("Error loading payout logs:", err);
             }
         }
 
@@ -390,16 +303,12 @@
                 const sec = document.getElementById(`usec-${t}`);
                 const btn = document.getElementById(`utab-${t}`);
                 if (sec) sec.classList.add('hidden');
-                if (btn) {
-                    btn.className = "w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100";
-                }
+                if (btn) btn.className = "w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100";
             });
             const activeSec = document.getElementById(`usec-${tab}`);
             const activeBtn = document.getElementById(`utab-${tab}`);
             if (activeSec) activeSec.classList.remove('hidden');
-            if (activeBtn) {
-                activeBtn.className = "w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-lg shadow-cyan-600/30";
-            }
+            if (activeBtn) activeBtn.className = "w-full flex items-center gap-3 py-3.5 px-4 rounded-2xl font-bold text-sm transition-all duration-300 bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-lg shadow-cyan-600/30";
         }
 
         function formatDateString(date) {
@@ -408,26 +317,18 @@
 
         async function loadUserLinks() {
             try {
-                // 1. Fetch all-time data for lifetime earnings & active links list
-                const allTimeRes = await fetch('/api/user/links');
+                const allTimeRes = await apiFetch('/api/user/links');
                 const allTimeData = await allTimeRes.json();
-                
+
                 let globalAllTimeEarnings = 0;
                 if (allTimeData && allTimeData.payoutStats && typeof allTimeData.payoutStats.totalEarnings !== 'undefined') {
                     globalAllTimeEarnings = Number(allTimeData.payoutStats.totalEarnings || 0);
                 }
 
-                if (allTimeData && Array.isArray(allTimeData.links)) {
-                    allTimeUserLinks = allTimeData.links;
-                } else if (Array.isArray(allTimeData)) {
-                    allTimeUserLinks = allTimeData;
-                } else if (allTimeData && Array.isArray(allTimeData.data)) {
-                    allTimeUserLinks = allTimeData.data;
-                } else {
-                    allTimeUserLinks = [];
-                }
+                if (allTimeData && Array.isArray(allTimeData.links)) allTimeUserLinks = allTimeData.links;
+                else if (Array.isArray(allTimeData)) allTimeUserLinks = allTimeData;
+                else allTimeUserLinks = [];
 
-                // Fallback computation if payoutStats totalEarnings wasn't directly given
                 if (globalAllTimeEarnings === 0 && allTimeUserLinks.length > 0) {
                     allTimeUserLinks.forEach(link => {
                         const installs = Number(link.installs || 0);
@@ -440,10 +341,8 @@
                 updateEarningsAndPayoutSection();
                 renderLinksTable(allTimeUserLinks);
 
-                // 2. Fetch filtered data for analytics section
                 let url = '/api/user/links';
                 const today = new Date();
-
                 if (currentFilterMode === 'today') {
                     const todayStr = formatDateString(today);
                     url += `?startDate=${todayStr}&endDate=${todayStr}`;
@@ -459,177 +358,99 @@
                 } else if (currentFilterMode === 'custom') {
                     const startInput = document.getElementById('customStartDate').value;
                     const endInput = document.getElementById('customEndDate').value;
-                    if (startInput && endInput) {
-                        url += `?startDate=${startInput}&endDate=${endInput}`;
-                    }
+                    if (startInput && endInput) url += `?startDate=${startInput}&endDate=${endInput}`;
                 }
 
-                const res = await fetch(url);
+                const res = await apiFetch(url);
                 const data = await res.json();
-                
-                if (data && Array.isArray(data.links)) {
-                    rawUserLinks = data.links;
-                    updateAnalyticsStats(data.stats);
-                } else if (Array.isArray(data)) {
-                    rawUserLinks = data;
-                    updateAnalyticsStatsFromLocal();
-                } else if (data && data.links && Array.isArray(data.links)) {
-                    rawUserLinks = data.links;
-                    updateAnalyticsStats(data.stats);
-                } else {
-                    rawUserLinks = [];
-                    updateAnalyticsStatsFromLocal();
-                }
-
+                rawUserLinks = (data && Array.isArray(data.links)) ? data.links : [];
+                updateAnalyticsStats();
                 renderBreakdownTable(rawUserLinks);
             } catch (err) {
-                console.error("Error loading user links:", err);
-                rawUserLinks = [];
-                updateAnalyticsStatsFromLocal();
+                if (err.message !== 'Unauthorized') console.error("Error loading user links:", err);
             }
         }
 
-        function updateAnalyticsStats(stats) {
-            let totalClicks = 0;
-            let totalInstalls = 0;
-            let totalEarnings = 0;
-
+        function updateAnalyticsStats() {
+            let totalClicks = 0, totalInstalls = 0, totalEarnings = 0;
             rawUserLinks.forEach(link => {
                 const clicks = Number(link.clicks || 0);
                 const installs = Number(link.installs || 0);
                 totalClicks += clicks;
                 totalInstalls += installs;
-
                 const linkRate = Number(link.rate_per_install || userRatePerInstall || 0);
                 totalEarnings += installs * linkRate;
             });
-
             const overallCr = totalClicks > 0 ? ((totalInstalls / totalClicks) * 100).toFixed(1) : 0;
-
             document.getElementById('statTotalClicks').textContent = totalClicks.toLocaleString();
             document.getElementById('statTotalInstalls').textContent = totalInstalls.toLocaleString();
             document.getElementById('statTotalEarnings').textContent = `₹${totalEarnings.toFixed(2)}`;
             document.getElementById('statAvgCr').textContent = `${overallCr}%`;
         }
 
-        function updateAnalyticsStatsFromLocal() {
-            updateAnalyticsStats(null);
-        }
-
         function updateEarningsAndPayoutSection() {
             let allTimeGrossEarnings = cachedAllTimeEarnings || 0;
-
-            if (allTimeGrossEarnings === 0 && allTimeUserLinks && allTimeUserLinks.length > 0) {
+            if (allTimeGrossEarnings === 0 && allTimeUserLinks.length > 0) {
                 allTimeUserLinks.forEach(link => {
-                    const installs = Number(link.installs || 0);
-                    const linkRate = Number(link.rate_per_install || userRatePerInstall || 0);
-                    allTimeGrossEarnings += installs * linkRate;
+                    allTimeGrossEarnings += Number(link.installs || 0) * Number(link.rate_per_install || userRatePerInstall || 0);
                 });
             }
-
             const netBalance = allTimeGrossEarnings - currentUserTotalPaid;
-
             document.getElementById('earningsTotalDisplay').textContent = `₹${allTimeGrossEarnings.toFixed(2)}`;
             document.getElementById('earningsPaidDisplay').textContent = `₹${currentUserTotalPaid.toFixed(2)}`;
             document.getElementById('earningsNetDisplay').textContent = `₹${netBalance > 0 ? netBalance.toFixed(2) : '0.00'}`;
-            
             const msgEl = document.getElementById('deductionMsgText');
-            if(msgEl) {
-                msgEl.textContent = `Ab tak aapke total ₹${currentUserTotalPaid.toFixed(2)} minus / paid kiye ja chuke hain.`;
-            }
+            if (msgEl) msgEl.textContent = `Ab tak aapke total ₹${currentUserTotalPaid.toFixed(2)} minus / paid kiye ja chuke hain.`;
         }
 
         function renderBreakdownTable(links) {
             const tbody2 = document.getElementById('calendarTableBody');
-            if(!tbody2) return;
+            if (!tbody2) return;
             tbody2.innerHTML = '';
-            
             if (!links || links.length === 0) {
                 tbody2.innerHTML = `<tr><td colspan="4" class="text-center p-8 text-slate-400">No data available for this date filter.</td></tr>`;
                 return;
             }
-
             links.forEach(link => {
                 const clicks = Number(link.clicks || 0);
                 const installs = Number(link.installs || 0);
                 const cr = clicks > 0 ? ((installs / clicks) * 100).toFixed(1) : 0;
-
-                tbody2.innerHTML += `
-                    <tr class="hover:bg-slate-50 transition-colors">
-                        <td class="p-4 font-bold text-slate-800">${link.link_name || 'Link'}</td>
-                        <td class="p-4 text-center text-cyan-600 font-bold">${clicks}</td>
-                        <td class="p-4 text-center text-amber-600 font-bold">${installs}</td>
-                        <td class="p-4 text-center font-black text-indigo-600">${cr}%</td>
-                    </tr>`;
+                tbody2.innerHTML += `<tr class="hover:bg-slate-50 transition-colors"><td class="p-4 font-bold text-slate-800">${link.link_name || 'Link'}</td><td class="p-4 text-center text-cyan-600 font-bold">${clicks}</td><td class="p-4 text-center text-amber-600 font-bold">${installs}</td><td class="p-4 text-center font-black text-indigo-600">${cr}%</td></tr>`;
             });
         }
 
         function renderLinksTable(links) {
             const tbody = document.getElementById('userLinksTableBody');
-            if(!tbody) return;
+            if (!tbody) return;
             tbody.innerHTML = '';
             const baseUrl = window.location.origin;
-
             if (!links || links.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="6" class="text-center p-8 text-slate-400">No active links assigned yet.</td></tr>`;
                 return;
             }
-
             links.forEach(link => {
                 const shortUrl = `${baseUrl}/s/${link.short_code}`;
                 const clicks = Number(link.clicks || 0);
                 const installs = Number(link.installs || 0);
                 const cr = clicks > 0 ? ((installs / clicks) * 100).toFixed(1) : 0;
                 const linkRate = Number(link.rate_per_install || userRatePerInstall || 0);
-
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50 transition-colors">
-                        <td class="p-4 font-bold text-slate-800">${link.link_name || 'Link'}</td>
-                        <td class="p-4">
-                            <div class="flex items-center gap-2">
-                                <a href="${shortUrl}" target="_blank" class="text-cyan-600 hover:underline text-xs font-mono bg-cyan-50 px-3 py-1.5 rounded-lg border border-cyan-100 truncate max-w-[180px] inline-block">${shortUrl}</a>
-                                <button onclick="copyToClipboard('${shortUrl}', this)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg border border-slate-200 font-semibold transition-all">📋 Copy</button>
-                            </div>
-                        </td>
-                        <td class="p-4 text-center font-bold text-emerald-600">₹${linkRate.toFixed(2)}</td>
-                        <td class="p-4 text-center text-cyan-600 font-bold">${clicks}</td>
-                        <td class="p-4 text-center text-amber-600 font-bold">${installs}</td>
-                        <td class="p-4 text-center text-indigo-600 font-bold">${cr}%</td>
-                    </tr>`;
+                tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors"><td class="p-4 font-bold text-slate-800">${link.link_name || 'Link'}</td><td class="p-4"><div class="flex items-center gap-2"><a href="${shortUrl}" target="_blank" class="text-cyan-600 hover:underline text-xs font-mono bg-cyan-50 px-3 py-1.5 rounded-lg border border-cyan-100 truncate max-w-[180px] inline-block">${shortUrl}</a><button onclick="copyToClipboard('${shortUrl}', this)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg border border-slate-200 font-semibold transition-all">📋 Copy</button></div></td><td class="p-4 text-center font-bold text-emerald-600">₹${linkRate.toFixed(2)}</td><td class="p-4 text-center text-cyan-600 font-bold">${clicks}</td><td class="p-4 text-center text-amber-600 font-bold">${installs}</td><td class="p-4 text-center text-indigo-600 font-bold">${cr}%</td></tr>`;
             });
         }
 
-        function toggleQuickFilterDropdown() {
-            const dropdown = document.getElementById('quickFilterDropdown');
-            dropdown.classList.toggle('hidden');
-        }
-
-        function openCustomRangePicker() {
-            document.getElementById('quickFilterDropdown').classList.add('hidden');
-            const modal = document.getElementById('customRangeModal');
-            if (modal) {
-                modal.classList.toggle('hidden');
-            }
-        }
+        function toggleQuickFilterDropdown() { document.getElementById('quickFilterDropdown').classList.toggle('hidden'); }
+        function openCustomRangePicker() { document.getElementById('quickFilterDropdown').classList.add('hidden'); document.getElementById('customRangeModal').classList.toggle('hidden'); }
 
         function applyCustomRange() {
             const startDate = document.getElementById('customStartDate').value;
             const endDate = document.getElementById('customEndDate').value;
-
-            if (!startDate || !endDate) {
-                alert("Please select both start and end dates!");
-                return;
-            }
-
+            if (!startDate || !endDate) return alert("Please select both start and end dates!");
             document.getElementById('selectedFilterLabel').textContent = `${startDate} to ${endDate}`;
             document.getElementById('customRangeModal').classList.add('hidden');
-
             currentFilterMode = 'custom';
-
             document.getElementById('clicksLabelTitle').textContent = `Custom Clicks`;
             document.getElementById('installsLabelTitle').textContent = `Custom Installs`;
             document.getElementById('earningsLabelTitle').textContent = `Custom Earnings`;
-
             loadUserLinks();
         }
 
@@ -637,14 +458,10 @@
             currentFilterMode = type;
             document.getElementById('selectedFilterLabel').textContent = label;
             document.getElementById('quickFilterDropdown').classList.add('hidden');
-            
-            const modal = document.getElementById('customRangeModal');
-            if (modal) modal.classList.add('hidden');
-
+            document.getElementById('customRangeModal').classList.add('hidden');
             document.getElementById('clicksLabelTitle').textContent = `${label} Clicks`;
             document.getElementById('installsLabelTitle').textContent = `${label} Installs`;
             document.getElementById('earningsLabelTitle').textContent = `${label} Earnings`;
-
             loadUserLinks();
         }
 
@@ -664,9 +481,9 @@
             });
         }
 
-        async function logout() { 
-            await fetch('/api/logout', { method: 'POST' }); 
-            window.location.href = '/login'; 
+        async function logout() {
+            await apiFetch('/api/logout', { method: 'POST' });
+            window.location.href = '/login';
         }
     </script>
 </body>

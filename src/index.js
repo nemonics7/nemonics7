@@ -137,9 +137,7 @@ async function getCurrentUser(request, env) {
 
 async function readBody(request) {
   const ct = request.headers.get("content-type") || "";
-  if (ct.includes("application/json")) {
-    return request.json().catch(() => ({}));
-  }
+  if (ct.includes("application/json")) return request.json().catch(() => ({}));
   if (ct.includes("application/x-www-form-urlencoded")) {
     const form = await request.formData().catch(() => null);
     if (!form) return {};
@@ -158,7 +156,6 @@ export default {
     const secret = env.SESSION_SECRET || "nemonics_super_secret_key";
     const db = new SupabaseRest(env.SUPABASE_URL, env.SUPABASE_ANON_KEY);
 
-    // --- PAGE ROUTES ---
     if (method === "GET" && (pathname === "/" || pathname === "/login")) {
       return env.ASSETS.fetch(new Request(`${url.origin}/login.html`, request));
     }
@@ -177,7 +174,6 @@ export default {
       return env.ASSETS.fetch(new Request(`${url.origin}/admin.html`, request));
     }
 
-    // --- SHORT URL REDIRECT (/s/:shortCode) ---
     if (method === "GET" && pathname.startsWith("/s/")) {
       const shortCode = decodeURIComponent(pathname.slice(3));
       try {
@@ -191,7 +187,6 @@ export default {
           params: { select: "*", short_code: `eq.${shortCode}`, limit: 1 },
         });
         const link = links?.[0];
-
         if (linkErr || !link || !link.target_url) {
           return new Response("Link not found or expired.", { status: 404 });
         }
@@ -211,7 +206,6 @@ export default {
             method: "POST",
             body: [{ link_id: link.id, ip_address: clientIp }],
           });
-
           await db.query("links", {
             method: "PATCH",
             params: { id: `eq.${link.id}` },
@@ -236,15 +230,13 @@ export default {
           } else {
             await db.query("daily_stats", {
               method: "POST",
-              body: [
-                {
-                  link_id: link.id,
-                  user_id: link.user_id,
-                  clicks: 1,
-                  installs: 0,
-                  stat_date: todayStr,
-                },
-              ],
+              body: [{
+                link_id: link.id,
+                user_id: link.user_id,
+                clicks: 1,
+                installs: 0,
+                stat_date: todayStr,
+              }],
             });
           }
         }
@@ -255,33 +247,17 @@ export default {
       }
     }
 
-    // --- AUTH ROUTES ---
     if (method === "POST" && pathname === "/api/login") {
       const { username, password } = await readBody(request);
       const { data: users, error } = await db.query("users", {
-        params: {
-          select: "*",
-          username: `eq.${username}`,
-          password: `eq.${password}`,
-          limit: 1,
-        },
+        params: { select: "*", username: `eq.${username}`, password: `eq.${password}`, limit: 1 },
       });
-
       if (error || !users || users.length === 0) {
         return json({ error: "Invalid credentials" }, 401);
       }
-
       const user = users[0];
-      const token = await signSession(
-        { user, exp: Date.now() + 86400 * 1000 },
-        secret
-      );
-
-      return json(
-        { success: true, role: user.role },
-        200,
-        { "Set-Cookie": sessionCookieHeader(token) }
-      );
+      const token = await signSession({ user, exp: Date.now() + 86400 * 1000 }, secret);
+      return json({ success: true, role: user.role }, 200, { "Set-Cookie": sessionCookieHeader(token) });
     }
 
     if (method === "POST" && pathname === "/api/logout") {
@@ -291,20 +267,14 @@ export default {
     if (method === "GET" && pathname === "/api/me") {
       const sessionUser = await getCurrentUser(request, env);
       if (!sessionUser) return json({ error: "Unauthorized" }, 401);
-
       const { data: rows } = await db.query("users", {
         params: { select: "*", id: `eq.${sessionUser.id}`, limit: 1 },
       });
       const currentUser = rows?.[0] || sessionUser;
-      const token = await signSession(
-        { user: currentUser, exp: Date.now() + 86400 * 1000 },
-        secret
-      );
-
+      const token = await signSession({ user: currentUser, exp: Date.now() + 86400 * 1000 }, secret);
       return json(currentUser, 200, { "Set-Cookie": sessionCookieHeader(token) });
     }
 
-    // --- PROTECTED API ROUTES ---
     const user = await getCurrentUser(request, env);
     if (!user && pathname.startsWith("/api/")) {
       return json({ error: "Unauthorized" }, 401);
@@ -336,10 +306,7 @@ export default {
         params: { select: "*", user_id: `eq.${user.id}` },
       });
 
-      let allTimeClicks = 0,
-        allTimeInstalls = 0,
-        allTimeGrossEarnings = 0;
-
+      let allTimeClicks = 0, allTimeInstalls = 0, allTimeGrossEarnings = 0;
       (allTimeStats || []).forEach((d) => {
         const c = d.clicks || 0;
         const i = d.installs || 0;
@@ -380,13 +347,7 @@ export default {
 
         filteredLinks = (links || []).map((l) => {
           const st = dailyMap[l.id] || { clicks: 0, installs: 0 };
-          return {
-            ...l,
-            clicks: st.clicks,
-            installs: st.installs,
-            today_clicks: st.clicks,
-            today_installs: st.installs,
-          };
+          return { ...l, clicks: st.clicks, installs: st.installs, today_clicks: st.clicks, today_installs: st.installs };
         });
       } else {
         const linkClicksMap = {};
@@ -404,55 +365,32 @@ export default {
 
       return json({
         links: filteredLinks,
-        stats: {
-          totalClicks: filteredClicks,
-          totalInstalls: filteredInstalls,
-          totalEarnings: filteredEarnings,
-        },
-        payoutStats: {
-          totalClicks: allTimeClicks,
-          totalInstalls: allTimeInstalls,
-          totalEarnings: allTimeGrossEarnings,
-        },
+        stats: { totalClicks: filteredClicks, totalInstalls: filteredInstalls, totalEarnings: filteredEarnings },
+        payoutStats: { totalClicks: allTimeClicks, totalInstalls: allTimeInstalls, totalEarnings: allTimeGrossEarnings },
       });
     }
 
-    // --- ADMIN ROUTES ---
     if (pathname.startsWith("/api/admin/") && user.role !== "admin") {
       return json({ error: "Forbidden" }, 403);
     }
 
     if (method === "GET" && pathname === "/api/admin/users") {
-      const { data: users, error } = await db.query("users", {
-        params: { select: "id,username,role,rate_per_install" },
-      });
+      const { data: users, error } = await db.query("users", { params: { select: "id,username,role,rate_per_install" } });
       if (error) return json({ error: error.message }, 500);
-
-      const { data: links } = await db.query("links", {
-        params: { select: "id,user_id,installs,rate_per_install" },
-      });
-      const { data: allDailyStats } = await db.query("daily_stats", {
-        params: { select: "link_id,installs" },
-      });
-      const { data: allLogs } = await db.query("payout_logs", {
-        params: { select: "user_id,amount" },
-      });
+      const { data: links } = await db.query("links", { params: { select: "id,user_id,installs,rate_per_install" } });
+      const { data: allDailyStats } = await db.query("daily_stats", { params: { select: "link_id,installs" } });
+      const { data: allLogs } = await db.query("payout_logs", { params: { select: "user_id,amount" } });
 
       const userDeductionsMap = {};
       (allLogs || []).forEach((l) => {
         userDeductionsMap[l.user_id] = (userDeductionsMap[l.user_id] || 0) + Math.abs(Number(l.amount) || 0);
       });
-
       const linkInstallsMap = {};
       (allDailyStats || []).forEach((d) => {
         linkInstallsMap[d.link_id] = (linkInstallsMap[d.link_id] || 0) + (d.installs || 0);
       });
-
       const userMap = {};
-      (users || []).forEach((u) => {
-        userMap[u.id] = { ...u, total_installs: 0, total_earnings: 0 };
-      });
-
+      (users || []).forEach((u) => { userMap[u.id] = { ...u, total_installs: 0, total_earnings: 0 }; });
       (links || []).forEach((l) => {
         if (userMap[l.user_id]) {
           const installs = linkInstallsMap[l.id] !== undefined ? linkInstallsMap[l.id] : l.installs || 0;
@@ -461,12 +399,10 @@ export default {
           userMap[l.user_id].total_earnings += installs * rate;
         }
       });
-
       Object.keys(userMap).forEach((uid) => {
         const deductions = userDeductionsMap[uid] || 0;
         userMap[uid].total_earnings = Math.max(0, userMap[uid].total_earnings - deductions);
       });
-
       return json(Object.values(userMap));
     }
 
@@ -484,26 +420,17 @@ export default {
     if (method === "POST" && pathname.startsWith("/api/admin/pay/")) {
       const userId = pathname.split("/").pop();
       const { amount_paid, note } = await readBody(request);
-
       const { error } = await db.query("users", {
         method: "PATCH",
         params: { id: `eq.${userId}` },
         body: { total_installs: 0 },
       });
       if (error) return json({ error: error.message }, 500);
-
       await db.query("payout_logs", {
         method: "POST",
         prefer: "return=representation",
-        body: [
-          {
-            user_id: parseInt(userId, 10),
-            amount: parseFloat(amount_paid) || 0,
-            note: note || "Payout Processed",
-          },
-        ],
+        body: [{ user_id: parseInt(userId, 10), amount: parseFloat(amount_paid) || 0, note: note || "Payout Processed" }],
       });
-
       return json({ success: true, message: "Payment recorded and balance updated" });
     }
 
@@ -513,56 +440,32 @@ export default {
       const numAmount = parseFloat(body.amount_deducted || body.amount || body.deduction) || 0;
       if (numAmount <= 0) return json({ error: "Invalid deduction amount" }, 400);
 
-      const { data: links } = await db.query("links", {
-        params: { select: "*", user_id: `eq.${userId}` },
-      });
-      const { data: allDailyStats } = await db.query("daily_stats", {
-        params: { select: "*", user_id: `eq.${userId}` },
-      });
+      const { data: links } = await db.query("links", { params: { select: "*", user_id: `eq.${userId}` } });
+      const { data: allDailyStats } = await db.query("daily_stats", { params: { select: "*", user_id: `eq.${userId}` } });
 
       let totalEarnings = 0;
       const linkRateMap = {};
-      (links || []).forEach((l) => {
-        linkRateMap[l.id] = Number(l.rate_per_install || 0);
-      });
-      (allDailyStats || []).forEach((d) => {
-        totalEarnings += (d.installs || 0) * (linkRateMap[d.link_id] || 0);
-      });
+      (links || []).forEach((l) => { linkRateMap[l.id] = Number(l.rate_per_install || 0); });
+      (allDailyStats || []).forEach((d) => { totalEarnings += (d.installs || 0) * (linkRateMap[d.link_id] || 0); });
 
-      const { data: userLogs } = await db.query("payout_logs", {
-        params: { select: "amount", user_id: `eq.${userId}` },
-      });
+      const { data: userLogs } = await db.query("payout_logs", { params: { select: "amount", user_id: `eq.${userId}` } });
       const totalPaid = (userLogs || []).reduce((acc, l) => acc + Math.abs(Number(l.amount) || 0), 0);
       const availableBalance = Math.max(0, totalEarnings - totalPaid);
 
       if (numAmount > availableBalance) {
-        return json(
-          {
-            error: `Cannot deduct ₹${numAmount}. User only has available balance of ₹${availableBalance.toFixed(2)}!`,
-          },
-          400
-        );
+        return json({ error: `Cannot deduct ₹${numAmount}. User only has available balance of ₹${availableBalance.toFixed(2)}!` }, 400);
       }
 
       const { error: logErr } = await db.query("payout_logs", {
         method: "POST",
-        body: [
-          {
-            user_id: parseInt(userId, 10),
-            amount: -Math.abs(numAmount),
-            note: body.note ? `Deduction: ${body.note}` : "Amount Deducted",
-          },
-        ],
+        body: [{ user_id: parseInt(userId, 10), amount: -Math.abs(numAmount), note: body.note ? `Deduction: ${body.note}` : "Amount Deducted" }],
       });
       if (logErr) return json({ error: logErr.message }, 500);
-
       return json({ success: true, message: "Amount successfully deducted and logged!" });
     }
 
     if (method === "GET" && pathname === "/api/admin/payout-logs") {
-      const { data: logs, error } = await db.query("payout_logs", {
-        params: { select: "*", order: "created_at.desc" },
-      });
+      const { data: logs, error } = await db.query("payout_logs", { params: { select: "*", order: "created_at.desc" } });
       if (error) return json([]);
       return json(logs || []);
     }
@@ -590,44 +493,32 @@ export default {
 
     if (method === "POST" && pathname === "/api/admin/assign-links") {
       const { user_id, items } = await readBody(request);
-      if (!user_id || !Array.isArray(items)) {
-        return json({ error: "Invalid data format received" }, 400);
-      }
+      if (!user_id || !Array.isArray(items)) return json({ error: "Invalid data format received" }, 400);
       for (const item of items) {
         const shortCode = Math.random().toString(36).substring(2, 8);
         await db.query("links", {
           method: "POST",
-          body: [
-            {
-              user_id: parseInt(user_id, 10),
-              link_name: item.name || "Direct Link",
-              target_url: (item.url || "").trim(),
-              short_code: shortCode,
-              clicks: 0,
-              installs: 0,
-              rate_per_install: parseFloat(item.rate) || 0,
-            },
-          ],
+          body: [{
+            user_id: parseInt(user_id, 10),
+            link_name: item.name || "Direct Link",
+            target_url: (item.url || "").trim(),
+            short_code: shortCode,
+            clicks: 0,
+            installs: 0,
+            rate_per_install: parseFloat(item.rate) || 0,
+          }],
         });
       }
       return json({ success: true });
     }
 
     if (method === "GET" && pathname === "/api/admin/all-links") {
-      const { data: links, error: linkError } = await db.query("links", {
-        params: { select: "*", order: "created_at.desc" },
-      });
+      const { data: links, error: linkError } = await db.query("links", { params: { select: "*", order: "created_at.desc" } });
       if (linkError) return json({ error: linkError.message }, 500);
-
       const { data: users } = await db.query("users", { params: { select: "id,username" } });
       const userMap = {};
-      (users || []).forEach((u) => {
-        userMap[u.id] = u.username;
-      });
-
-      const { data: allDailyStats } = await db.query("daily_stats", {
-        params: { select: "link_id,stat_date,clicks,installs" },
-      });
+      (users || []).forEach((u) => { userMap[u.id] = u.username; });
+      const { data: allDailyStats } = await db.query("daily_stats", { params: { select: "link_id,stat_date,clicks,installs" } });
 
       const totalsMap = {};
       const fullDailyStatsMap = {};
@@ -638,13 +529,9 @@ export default {
         if (!totalsMap[d.link_id]) totalsMap[d.link_id] = { clicks: 0, installs: 0 };
         totalsMap[d.link_id].clicks += d.clicks || 0;
         totalsMap[d.link_id].installs += d.installs || 0;
-
         if (!fullDailyStatsMap[d.link_id]) fullDailyStatsMap[d.link_id] = [];
         fullDailyStatsMap[d.link_id].push(d);
-
-        if (d.stat_date === todayStr) {
-          dailyMap[d.link_id] = { clicks: d.clicks || 0, installs: d.installs || 0 };
-        }
+        if (d.stat_date === todayStr) dailyMap[d.link_id] = { clicks: d.clicks || 0, installs: d.installs || 0 };
       });
 
       const enriched = (links || []).map((link) => ({
@@ -656,7 +543,6 @@ export default {
         today_installs: dailyMap[link.id] ? dailyMap[link.id].installs : 0,
         daily_stats: fullDailyStatsMap[link.id] || [],
       }));
-
       return json(enriched);
     }
 
@@ -673,19 +559,14 @@ export default {
 
     if (method === "POST" && pathname === "/api/admin/delete-link") {
       const { link_id } = await readBody(request);
-      const { error } = await db.query("links", {
-        method: "DELETE",
-        params: { id: `eq.${link_id}` },
-      });
+      const { error } = await db.query("links", { method: "DELETE", params: { id: `eq.${link_id}` } });
       if (error) return json({ error: error.message }, 500);
       return json({ success: true });
     }
 
     if (method === "POST" && pathname === "/api/admin/edit-daily-stats") {
       const { link_id, user_id, stat_date, clicks, installs } = await readBody(request);
-      if (!link_id || !stat_date) {
-        return json({ error: "Link ID and Stat Date are required" }, 400);
-      }
+      if (!link_id || !stat_date) return json({ error: "Link ID and Stat Date are required" }, 400);
 
       const newClicks = parseInt(clicks, 10) || 0;
       const newInstalls = parseInt(installs, 10) || 0;
@@ -693,7 +574,6 @@ export default {
       const { data: existing } = await db.query("daily_stats", {
         params: { select: "id", link_id: `eq.${link_id}`, stat_date: `eq.${stat_date}`, limit: 1 },
       });
-
       if (existing && existing[0]) {
         await db.query("daily_stats", {
           method: "PATCH",
@@ -703,41 +583,23 @@ export default {
       } else {
         await db.query("daily_stats", {
           method: "POST",
-          body: [
-            {
-              link_id: parseInt(link_id, 10),
-              user_id: parseInt(user_id, 10),
-              stat_date,
-              clicks: newClicks,
-              installs: newInstalls,
-            },
-          ],
+          body: [{ link_id: parseInt(link_id, 10), user_id: parseInt(user_id, 10), stat_date, clicks: newClicks, installs: newInstalls }],
         });
       }
 
-      const { data: allStats } = await db.query("daily_stats", {
-        params: { select: "clicks,installs", link_id: `eq.${link_id}` },
-      });
-
+      const { data: allStats } = await db.query("daily_stats", { params: { select: "clicks,installs", link_id: `eq.${link_id}` } });
       if (allStats) {
-        let totalLinkClicks = 0;
-        let totalLinkInstalls = 0;
-        allStats.forEach((s) => {
-          totalLinkClicks += s.clicks || 0;
-          totalLinkInstalls += s.installs || 0;
-        });
-
+        let totalLinkClicks = 0, totalLinkInstalls = 0;
+        allStats.forEach((s) => { totalLinkClicks += s.clicks || 0; totalLinkInstalls += s.installs || 0; });
         await db.query("links", {
           method: "PATCH",
           params: { id: `eq.${link_id}` },
           body: { clicks: totalLinkClicks, installs: totalLinkInstalls },
         });
       }
-
       return json({ success: true, message: "Daily stats updated successfully!" });
     }
 
-    // --- STATIC ASSETS FALLBACK ---
     return env.ASSETS.fetch(request);
   },
 };
